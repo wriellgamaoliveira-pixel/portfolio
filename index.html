@@ -92,12 +92,14 @@ h1 span{display:block}
 .float small{color:var(--muted);font-weight:600;line-height:1.3;max-width:13ch}
 @keyframes bob{50%{transform:translateY(-10px)}}
 
-.marquee{border-block:1px solid var(--line);background:var(--bg2);padding:20px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.track{display:flex;width:max-content;animation:slide 32s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track span{font:700 1.25rem Sora,sans-serif;color:var(--muted);padding:0 38px;white-space:nowrap;transition:color .2s}
-.track span:hover{color:var(--cyan)}
-@keyframes slide{to{transform:translateX(-50%)}}
+.systems { background: var(--bg2); border-block: 1px solid var(--line); }
+.systems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; margin-top: 2rem; }
+.systems-grid article { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+.platforms { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; margin: 1.2rem 0; }
+.platforms li { padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 99px; color: var(--cyan); font-weight: 700; }
+.systems-grid p, .systems-grid dd { color: var(--muted); line-height: 1.6; }
+.systems-grid dt { color: var(--cyan); font-weight: 700; margin-top: 1rem; }
+.systems-grid dd { margin: .2rem 0 0; }
 
 .about{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:start}
 .sub{font-weight:600;margin:18px 0 28px;color:var(--ink)}
@@ -194,7 +196,6 @@ body.picking .wa-float{display:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
-  .track{flex-wrap:wrap;width:auto;justify-content:center}
 }
 .offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.5rem}
 .offer-grid article{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,40px)}
@@ -248,9 +249,26 @@ body.picking .wa-float{display:none}
   </div>
 </section>
 
-<div class="marquee" aria-label="Sistemas integrados"><div class="track" id="track">
-  <span>Maxdata</span><span>Quantum</span><span>Linx</span><span>Conta Azul</span><span>Nibo</span><span>Smallsoft</span><span>DigiSat</span><span>TOTVS</span>
-</div></div>
+<section class="systems" aria-labelledby="systems-heading">
+  <div class="wrap">
+    <h2 id="systems-heading">Sistemas e tecnologias que <span class="grad">domino</span></h2>
+    <div class="systems-grid">
+      <article>
+        <h3>Plataformas contábeis</h3>
+        <ul class="platforms"><li>Domínio Sistemas</li><li>ONVIO</li><li>Questor</li></ul>
+        <p>Também trabalho com integração de sistemas de gestão como Maxdata, Quantum, Linx, Conta Azul, Nibo, Smallsoft, DigiSat e TOTVS.</p>
+      </article>
+      <article>
+        <h3>Inteligência artificial e integração de dados</h3>
+        <dl>
+          <dt>MCP</dt><dd>Mapeio quais ferramentas e fontes de dados um assistente de IA precisa acessar e configuro essas conexões.</dd>
+          <dt>RAG</dt><dd>Conecto a IA à documentação do escritório para que as respostas usem informações da própria equipe.</dd>
+          <dt>APIs e bancos de dados</dt><dd>Integro sistemas para consultar registros e automatizar a troca de informações.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="sobre">
   <div class="wrap about">
@@ -411,8 +429,6 @@ if('IntersectionObserver' in window){
   $$('.reveal').forEach(el=>io.observe(el));
 }else $$('.reveal').forEach(el=>el.classList.add('in'));
 
-/* faixa de sistemas em loop */
-$('#track').innerHTML+=calm?'':$('#track').innerHTML+$('#track').innerHTML+$('#track').innerHTML;
 
 /* contador */
 if(!calm){let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1500,1);$('#years').textContent=Math.round(15*p)+'+';if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
