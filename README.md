@@ -243,7 +243,7 @@ Depois acesse: `http://localhost:8000`
 Consultor Especialista em Tecnologia Contábil
 
 - 📱 WhatsApp: [+55 63 99203-8278](https://wa.me/message/BM4GUNJSSCSEH1)
-- 📧 Email: [wriellconsultor@gmail.com](mailto:wriellconsultor@gmail.com)
+- 📧 Email: [conttatec.consultoriacontabil@gmail.co](mailto:conttatec.consultoriacontabil@gmail.co)
 - 📷 Instagram: [@wrielloliveira](https://www.instagram.com/wrielloliveira/)
 
 ---
