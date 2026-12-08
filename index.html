@@ -135,10 +135,25 @@ h1 span{display:block}
 .spec .emo{font-size:1.5rem;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(59,130,246,.14)}
 .spec .t{font-size:1.04rem;font-weight:500;flex:1;position:relative}
 .spec .add{font-size:.82rem;font-weight:700;color:var(--cyan)}
-.spec .add::before{content:"+ Quero este serviço"}
+.spec .add::after{content:"+ Quero este serviço"}
 .spec[aria-pressed=true]{border-color:var(--green);background:linear-gradient(160deg,rgba(34,197,94,.16),var(--card) 60%)}
 .spec[aria-pressed=true] .add{color:var(--green)}
-.spec[aria-pressed=true] .add::before{content:"✓ Selecionado"}
+.spec[aria-pressed=true] .add::after{content:"Selecionado"}
+.spec .add { display:inline-flex; align-items:center; gap:.35rem; min-height:20px; }
+.spec .add svg { display:none; }
+.spec[aria-pressed=true] .add svg { display:block; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes icon-draw { from { stroke-dashoffset:var(--length); } to { stroke-dashoffset:0; } }
+  .spec[aria-pressed=true] .add path, #burger[aria-expanded=true] path {
+    animation:icon-draw var(--duration) linear var(--delay, 0s) backwards;
+  }
+  .spec .add path:nth-child(1) { --length:66; --duration:.6s; }
+  .spec .add path:nth-child(2) { --length:14; --duration:.2s; --delay:.7s; }
+  .spec .add path:nth-child(3) { --length:12; --duration:.2s; --delay:.9s; }
+  #burger path { --length:16; --duration:.12s; }
+  #burger path:nth-child(2) { --delay:.08s; }
+  #burger path:nth-child(3) { --delay:.16s; }
+}
 .picker{margin-top:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px dashed var(--line);border-radius:20px;padding:20px 26px}
 .picker p{font-weight:600}
 
@@ -237,7 +252,7 @@ body.picking .wa-float{display:none}
     <div class="tools">
       <a class="btn btn-blue btn-sm" href="https://wa.me/message/BM4GUNJSSCSEH1" target="_blank" rel="noopener">Solicitar diagnóstico</a>
       <button class="icon-btn" id="theme" aria-label="Alternar tema claro/escuro">☀️</button>
-      <button class="icon-btn" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <button class="icon-btn" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-dasharray="16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 5h14"></path><path d="M5 12h14"></path><path d="M5 19h14"></path></g></svg></button>
     </div>
   </div>
 </nav>
@@ -317,6 +332,8 @@ body.picking .wa-float{display:none}
       <h2>Minhas especialidades <span class="grad">incluem:</span></h2>
       <p class="hint">Toque nos serviços que você precisa e envie o pedido direto no WhatsApp.</p>
     </div>
+    <!-- Material Line Icons by Vjacheslav Trushkin (MIT). See LICENSE-line-md.txt. -->
+    <template id="service-check"><svg aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="66" stroke-width="2" d="M12 3h7v18h-14v-18h7Z"></path><path stroke-dasharray="14" d="M14.5 3.5v3h-5v-3"></path><path stroke-dasharray="12" stroke-width="2" d="M9 13l2 2l4 -4"></path></g></svg></template>
     <div class="grid reveal">
       <button class="spec" aria-pressed="false" data-n="Parametrização avançada"><span class="emo" aria-hidden="true">⚙️</span><span class="t">Parametrização avançada dos módulos Fiscal, Contábil, Folha, Patrimônio e Honorários.</span><span class="add"></span></button>
       <button class="spec" aria-pressed="false" data-n="Implantação e revisão completa"><span class="emo" aria-hidden="true">🏢</span><span class="t">Implantação e revisão completa para empresas do Simples Nacional, Lucro Presumido e Lucro Real.</span><span class="add"></span></button>
@@ -509,7 +526,9 @@ function update(){
   $('#tray').classList.toggle('show',sel.length>0);
   document.body.classList.toggle('picking',sel.length>0);
 }
+const serviceCheck = $('#service-check').content;
 specs.forEach(s=>{
+  s.querySelector('.add').append(serviceCheck.cloneNode(true));
   s.onclick=()=>{s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true');update()};
   s.onpointermove=e=>{const r=s.getBoundingClientRect();s.style.setProperty('--x',e.clientX-r.left+'px');s.style.setProperty('--y',e.clientY-r.top+'px')};
 });
