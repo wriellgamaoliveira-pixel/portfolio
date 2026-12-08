@@ -132,6 +132,22 @@ h1 span{display:block}
 .spec::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0),rgba(59,130,246,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .spec:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:var(--shadow)}
 .spec:hover::before{opacity:1}
+.service-glyph { display:inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .service-glyph.play { animation:var(--glyph-motion) .85s ease-in-out; }
+  .motion-spin { --glyph-motion:service-spin; }
+  @keyframes service-spin{to{transform:rotate(360deg)}}
+  .motion-lift { --glyph-motion:service-lift; }
+  @keyframes service-lift{0%,100%{transform:translateY(0)}48%{transform:translateY(-16%)}}
+  .motion-rock { --glyph-motion:service-rock; }
+  @keyframes service-rock{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(11deg)}}
+  .motion-pulse { --glyph-motion:service-pulse; }
+  @keyframes service-pulse{0%,100%{transform:scale(1)}24%{transform:scale(1.23)}39%{transform:scale(.97)}54%{transform:scale(1.15)}70%{transform:scale(1)}}
+  .motion-zoom { --glyph-motion:service-zoom; }
+  @keyframes service-zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.28) translate(4%,4%)}}
+  .motion-pop { --glyph-motion:service-pop; }
+  @keyframes service-pop{0%,100%{transform:scale(1)}28%{transform:scale(.78) rotate(-9deg)}60%{transform:scale(1.23) rotate(4deg)}}
+}
 .spec .emo{font-size:1.5rem;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(59,130,246,.14)}
 .spec .t{font-size:1.04rem;font-weight:500;flex:1;position:relative}
 .spec .add{font-size:.82rem;font-weight:700;color:var(--cyan)}
@@ -335,13 +351,13 @@ body.picking .wa-float{display:none}
     <!-- Material Line Icons by Vjacheslav Trushkin (MIT). See LICENSE-line-md.txt. -->
     <template id="service-check"><svg aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="66" stroke-width="2" d="M12 3h7v18h-14v-18h7Z"></path><path stroke-dasharray="14" d="M14.5 3.5v3h-5v-3"></path><path stroke-dasharray="12" stroke-width="2" d="M9 13l2 2l4 -4"></path></g></svg></template>
     <div class="grid reveal">
-      <button class="spec" aria-pressed="false" data-n="Parametrização avançada"><span class="emo" aria-hidden="true">⚙️</span><span class="t">Parametrização avançada dos módulos Fiscal, Contábil, Folha, Patrimônio e Honorários.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Implantação e revisão completa"><span class="emo" aria-hidden="true">🏢</span><span class="t">Implantação e revisão completa para empresas do Simples Nacional, Lucro Presumido e Lucro Real.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Integração entre sistemas"><span class="emo" aria-hidden="true">🔗</span><span class="t">Integração entre sistemas: Maxdata, Quantum, Linx, Conta Azul, Nibo, Smallsoft, DigiSat e TOTVS.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Gestão de SPEDs"><span class="emo" aria-hidden="true">📊</span><span class="t">Gestão de SPEDs: ICMS/IPI, EFD Contribuições, ECD, ECF e eSocial.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Auditoria e fechamentos"><span class="emo" aria-hidden="true">🔍</span><span class="t">Auditoria interna/externa, fechamentos completos e apuração de IRPJ e CSLL.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Diagnósticos operacionais"><span class="emo" aria-hidden="true">📋</span><span class="t">Diagnósticos operacionais com relatório técnico e plano de ação.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Automação de rotinas"><span class="emo" aria-hidden="true">🤖</span><span class="t">Automação de rotinas e implementação de fluxos inteligentes.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Parametrização avançada"><span class="emo" aria-hidden="true"><span class="service-glyph motion-spin">⚙️</span></span><span class="t">Parametrização avançada dos módulos Fiscal, Contábil, Folha, Patrimônio e Honorários.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Implantação e revisão completa"><span class="emo" aria-hidden="true"><span class="service-glyph motion-lift">🏢</span></span><span class="t">Implantação e revisão completa para empresas do Simples Nacional, Lucro Presumido e Lucro Real.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Integração entre sistemas"><span class="emo" aria-hidden="true"><span class="service-glyph motion-rock">🔗</span></span><span class="t">Integração entre sistemas: Maxdata, Quantum, Linx, Conta Azul, Nibo, Smallsoft, DigiSat e TOTVS.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Gestão de SPEDs"><span class="emo" aria-hidden="true"><span class="service-glyph motion-pulse">📊</span></span><span class="t">Gestão de SPEDs: ICMS/IPI, EFD Contribuições, ECD, ECF e eSocial.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Auditoria e fechamentos"><span class="emo" aria-hidden="true"><span class="service-glyph motion-zoom">🔍</span></span><span class="t">Auditoria interna/externa, fechamentos completos e apuração de IRPJ e CSLL.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Diagnósticos operacionais"><span class="emo" aria-hidden="true"><span class="service-glyph motion-pop">📋</span></span><span class="t">Diagnósticos operacionais com relatório técnico e plano de ação.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Automação de rotinas"><span class="emo" aria-hidden="true"><span class="service-glyph motion-rock">🤖</span></span><span class="t">Automação de rotinas e implementação de fluxos inteligentes.</span><span class="add"></span></button>
     </div>
     <div class="picker">
       <p>Transforme sua Gestão Fiscal</p>
@@ -527,7 +543,28 @@ function update(){
   document.body.classList.toggle('picking',sel.length>0);
 }
 const serviceCheck = $('#service-check').content;
+function animateServiceIcon(card) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const glyph = card.querySelector('.service-glyph');
+  glyph.classList.remove('play');
+  void glyph.offsetWidth;
+  glyph.classList.add('play');
+}
+const serviceObserver = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      animateServiceIcon(entry.target);
+      serviceObserver.unobserve(entry.target);
+    }
+  }
+}, {threshold: 0.5});
 specs.forEach(s=>{
+  if (serviceObserver) serviceObserver.observe(s);
+  s.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') animateServiceIcon(s);
+  });
+  s.addEventListener('focus', () => animateServiceIcon(s));
+  s.addEventListener('click', () => animateServiceIcon(s));
   s.querySelector('.add').append(serviceCheck.cloneNode(true));
   s.onclick=()=>{s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true');update()};
   s.onpointermove=e=>{const r=s.getBoundingClientRect();s.style.setProperty('--x',e.clientX-r.left+'px');s.style.setProperty('--y',e.clientY-r.top+'px')};
