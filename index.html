@@ -106,8 +106,16 @@ h1 span{display:block}
 .text p{color:var(--muted);font-size:1.1rem;margin-bottom:20px}
 .text strong{color:var(--ink)}
 .portrait{position:sticky;top:100px;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;transition:transform .8s}
-.portrait:hover img{transform:scale(1.05)}
+.portrait-open { display:block; width:100%; border:0; padding:0; background:transparent; cursor:zoom-in; }
+.portrait-open:focus-visible { outline:3px solid var(--cyan); outline-offset:-4px; }
+.portrait-open img { display:block; width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; object-position:12% center; }
+.portrait div { pointer-events:none; }
+.photo-preview { position:fixed; inset:0; margin:auto; padding:0; border:0; border-radius:14px; background:var(--bg); box-shadow:0 12px 70px #000a; }
+.photo-preview img { display:block; width:min(86vw,86vh,1254px); height:auto; }
+.photo-preview[popover] { pointer-events:none; }
+.photo-preview::backdrop { background:#030610ad; }
+.photo-preview[popover]::backdrop { pointer-events:none; }
+.photo-preview button { position:absolute; right:10px; top:10px; border-radius:99px; padding:10px 16px; color:white; background:#091120; border:1px solid #75849a; }
 .portrait div{position:absolute;inset:auto 0 0;padding:60px 26px 24px;background:linear-gradient(transparent,rgba(4,8,18,.94));color:#fff}
 .portrait div b{display:block;font:700 1.25rem Sora,sans-serif}
 .portrait div small{color:#c7d4ee}
@@ -281,7 +289,7 @@ body.picking .wa-float{display:none}
       <p>Sou graduado em Ciências Contábeis, com forte atuação prática em ambientes que exigem <strong>precisão, conformidade e velocidade</strong>. Domino portais essenciais como e-CAC e Regularize, garantindo alinhamento legal e operacional em todas as etapas.</p>
     </div>
     <figure class="portrait reveal">
-      <img src="Imagens/retrato-corporativo.webp" alt="Retrato profissional de Wriell Gama Oliveira" width="1254" height="1254" loading="lazy">
+      <button type="button" class="portrait-open" aria-label="Ver retrato completo" aria-haspopup="dialog"><img src="Imagens/retrato-corporativo.webp" alt="Retrato profissional de Wriell Gama Oliveira" width="1254" height="1254" loading="lazy"></button>
       <div><b>Wriell Gama Oliveira</b><small>Auditoria • Contabilidade Tributária • Tecnologia da Informação</small></div>
     </figure>
   </div>
@@ -386,6 +394,11 @@ body.picking .wa-float{display:none}
   </div>
 </section>
 </main>
+<div class="photo-preview" id="portrait-hover" popover="manual" aria-hidden="true"><img src="Imagens/retrato-corporativo.webp" alt=""></div>
+<dialog class="photo-preview" id="portrait-dialog" aria-label="Retrato completo de Wriell Gama Oliveira">
+  <img src="Imagens/retrato-corporativo.webp" alt="Retrato completo de Wriell Gama Oliveira">
+  <button type="button">Fechar</button>
+</dialog>
 
 <footer><div class="wrap">© <span id="year">2026</span> Wriell Oliveira Consultor — Todos os direitos reservados.</div></footer>
 
@@ -400,6 +413,25 @@ body.picking .wa-float{display:none}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
+
+const portraitButton = $('.portrait-open');
+const hoverPreview = $('#portrait-hover');
+const portraitDialog = $('#portrait-dialog');
+portraitButton.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse' && !portraitDialog.open) hoverPreview.showPopover?.();
+});
+portraitButton.addEventListener('pointerleave', () => hoverPreview.hidePopover?.());
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hoverPreview.hidePopover?.();
+});
+portraitButton.addEventListener('click', () => {
+  hoverPreview.hidePopover?.();
+  portraitDialog.showModal();
+});
+portraitDialog.querySelector('button').onclick = () => portraitDialog.close();
+portraitDialog.onclick = event => {
+  if (event.target === portraitDialog) portraitDialog.close();
+};
 
 /* tema */
 const setTheme=t=>{root.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀️':'🌙'};
