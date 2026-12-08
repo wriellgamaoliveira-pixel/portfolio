@@ -133,14 +133,8 @@ h1 span{display:block}
 .spec:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:var(--shadow)}
 .spec:hover::before{opacity:1}
 #service-cog { color:var(--blue); }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes turn-cog { to { transform:rotate(1turn); } }
-  #service-cog { animation:turn-cog 2.4s linear infinite paused; }
-  .spec:focus-visible #service-cog, .spec:active #service-cog { animation-play-state:running; }
-}
-@media (hover:hover) and (prefers-reduced-motion: no-preference) {
-  .spec:hover #service-cog { animation-play-state:running; }
-}
+#service-cog { transform-origin:center; }
+.cog-demo { margin-top:.65rem; color:var(--cyan); background:transparent; border:0; padding:.35rem 0; text-decoration:underline; cursor:pointer; }
 .service-glyph { display:inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .service-glyph.play { animation:var(--glyph-motion) .85s ease-in-out; }
@@ -354,6 +348,7 @@ body.picking .wa-float{display:none}
       <span class="label">Especialidades</span>
       <h2>Minhas especialidades <span class="grad">incluem:</span></h2>
       <p class="hint">Toque nos serviços que você precisa e envie o pedido direto no WhatsApp.</p>
+      <button type="button" class="cog-demo" aria-controls="service-cog">Testar animação da engrenagem</button>
     </div>
     <!-- Material Line Icons by Vjacheslav Trushkin (MIT). See LICENSE-line-md.txt. -->
     <template id="service-check"><svg aria-hidden="true" focusable="false" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="66" stroke-width="2" d="M12 3h7v18h-14v-18h7Z"></path><path stroke-dasharray="14" d="M14.5 3.5v3h-5v-3"></path><path stroke-dasharray="12" stroke-width="2" d="M9 13l2 2l4 -4"></path></g></svg></template>
@@ -559,6 +554,39 @@ function update(){
   document.body.classList.toggle('picking',sel.length>0);
 }
 const serviceCheck = $('#service-check').content;
+const cog = $('#service-cog');
+const cogCard = cog.closest('.spec');
+const reducedCogMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let cogAnimation;
+let pointerOnCog = false;
+
+function spinCog(turns) {
+  cogAnimation?.cancel();
+  cogAnimation = cog.animate(
+    [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+    { duration: 1600, iterations: turns }
+  );
+}
+function syncCog() {
+  if (!reducedCogMotion.matches && (pointerOnCog || cogCard.matches(':focus-visible'))) {
+    spinCog(Infinity);
+  } else {
+    cogAnimation?.cancel();
+  }
+}
+cogCard.addEventListener('pointerenter', event => {
+  pointerOnCog = event.pointerType !== 'touch';
+  syncCog();
+});
+cogCard.addEventListener('pointerleave', () => {
+  pointerOnCog = false;
+  syncCog();
+});
+cogCard.addEventListener('focus', syncCog);
+cogCard.addEventListener('blur', syncCog);
+reducedCogMotion.addEventListener('change', syncCog);
+$('.cog-demo').addEventListener('click', () => spinCog(1));
+
 function animateServiceIcon(card) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const glyph = card.querySelector('.service-glyph');
