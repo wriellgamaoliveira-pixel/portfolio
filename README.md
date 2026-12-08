@@ -260,7 +260,7 @@ Consultor Especialista em Tecnologia Contábil
 
 Antes do deploy final, atualize os seguintes links placeholder:
 
-1. **LinkedIn**: Substituir `https://linkedin.com/in/wriell-oliveira` pelo link real
+1. **LinkedIn**: [Wriell Gama Oliveira](https://www.linkedin.com/in/wriell-gama-oliveira/)
 2. **Lattes**: Substituir `http://lattes.cnpq.br/` pelo link completo do currículo
 3. **Canonical URL**: Atualizar para o domínio final se não for GitHub Pages
 

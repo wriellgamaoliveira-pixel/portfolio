@@ -8,14 +8,7 @@ Antes de fazer o deploy, **atualize os links placeholder**:
 
 #### No arquivo `index.html`, `SOBRE.html` e `planos.html`:
 
-**LinkedIn** (linha ~252 nos arquivos):
-```html
-<!-- Trocar isto: -->
-<a href="https://linkedin.com/in/wriell-oliveira" ...>
-
-<!-- Por seu link real, exemplo: -->
-<a href="https://linkedin.com/in/wriell-gama-oliveira" ...>
-```
+**LinkedIn** — [Wriell Gama Oliveira](https://www.linkedin.com/in/wriell-gama-oliveira/)
 
 **Currículo Lattes** (linha ~261 nos arquivos):
 ```html
