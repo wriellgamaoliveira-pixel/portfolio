@@ -132,22 +132,7 @@ h1 span{display:block}
 .spec::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0),rgba(59,130,246,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .spec:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:var(--shadow)}
 .spec:hover::before{opacity:1}
-#service-cog { color:var(--blue); }
-#service-cog { pointer-events:none; }
-.service-glyph { display:inline-block; }
-@media (prefers-reduced-motion: no-preference) {
-  .service-glyph.play { animation:var(--glyph-motion) .85s ease-in-out; }
-  .motion-lift { --glyph-motion:service-lift; }
-  @keyframes service-lift{0%,100%{transform:translateY(0)}48%{transform:translateY(-16%)}}
-  .motion-rock { --glyph-motion:service-rock; }
-  @keyframes service-rock{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(11deg)}}
-  .motion-pulse { --glyph-motion:service-pulse; }
-  @keyframes service-pulse{0%,100%{transform:scale(1)}24%{transform:scale(1.23)}39%{transform:scale(.97)}54%{transform:scale(1.15)}70%{transform:scale(1)}}
-  .motion-zoom { --glyph-motion:service-zoom; }
-  @keyframes service-zoom{0%,100%{transform:scale(1)}50%{transform:scale(1.28) translate(4%,4%)}}
-  .motion-pop { --glyph-motion:service-pop; }
-  @keyframes service-pop{0%,100%{transform:scale(1)}28%{transform:scale(.78) rotate(-9deg)}60%{transform:scale(1.23) rotate(4deg)}}
-}
+.spec .emo svg { color:var(--blue); pointer-events:none; }
 .spec .emo{font-size:1.5rem;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(59,130,246,.14)}
 .spec .t{font-size:1.04rem;font-weight:500;flex:1;position:relative}
 .spec .add{font-size:.82rem;font-weight:700;color:var(--cyan)}
@@ -392,12 +377,151 @@ body.picking .wa-float{display:none}
     </path>
   </g>
 </svg></span><span class="t">Parametrização avançada dos módulos Fiscal, Contábil, Folha, Patrimônio e Honorários.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Implantação e revisão completa"><span class="emo" aria-hidden="true"><span class="service-glyph motion-lift">🏢</span></span><span class="t">Implantação e revisão completa para empresas do Simples Nacional, Lucro Presumido e Lucro Real.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Integração entre sistemas"><span class="emo" aria-hidden="true"><span class="service-glyph motion-rock">🔗</span></span><span class="t">Integração entre sistemas: Maxdata, Quantum, Linx, Conta Azul, Nibo, Smallsoft, DigiSat e TOTVS.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Gestão de SPEDs"><span class="emo" aria-hidden="true"><span class="service-glyph motion-pulse">📊</span></span><span class="t">Gestão de SPEDs: ICMS/IPI, EFD Contribuições, ECD, ECF e eSocial.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Auditoria e fechamentos"><span class="emo" aria-hidden="true"><span class="service-glyph motion-zoom">🔍</span></span><span class="t">Auditoria interna/externa, fechamentos completos e apuração de IRPJ e CSLL.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Diagnósticos operacionais"><span class="emo" aria-hidden="true"><span class="service-glyph motion-pop">📋</span></span><span class="t">Diagnósticos operacionais com relatório técnico e plano de ação.</span><span class="add"></span></button>
-      <button class="spec" aria-pressed="false" data-n="Automação de rotinas"><span class="emo" aria-hidden="true"><span class="service-glyph motion-rock">🤖</span></span><span class="t">Automação de rotinas e implementação de fluxos inteligentes.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Implantação e revisão completa"><span class="emo" aria-hidden="true"><svg id="service-clipboard-arrow" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="2">
+      <path stroke-dasharray="18" d="M12 3h7v8">
+        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="18;0"/>
+      </path>
+      <path stroke-dasharray="46" stroke-dashoffset="46" d="M19 17v4h-14v-18h7">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.3s" dur="0.5s" to="0"/>
+      </path>
+    </g>
+    <path stroke-dasharray="14" stroke-dashoffset="14" d="M14.5 3.5v3h-5v-3">
+      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.9s" dur="0.2s" to="0"/>
+    </path>
+    <g stroke-width="2">
+      <path stroke-dasharray="12" stroke-dashoffset="12" d="M21 14h-8.5">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="1.1s" dur="0.2s" to="0"/>
+      </path>
+      <path stroke-dasharray="8" stroke-dashoffset="8" d="M12 14l3 3M12 14l3 -3">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="1.3s" dur="0.2s" to="0"/>
+      </path>
+    </g>
+  </g>
+</svg></span><span class="t">Implantação e revisão completa para empresas do Simples Nacional, Lucro Presumido e Lucro Real.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Integração entre sistemas"><span class="emo" aria-hidden="true"><svg id="service-arrow-align-middle" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path stroke-dasharray="20" d="M3 12l18 0">
+      <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="20;0"/>
+    </path>
+    <path stroke-dasharray="10" stroke-dashoffset="10" d="M12 2l0 6.5M12 22l0 -6.5">
+      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.4s" dur="0.2s" to="0"/>
+    </path>
+    <path stroke-dasharray="8" stroke-dashoffset="8" d="M12 9l3 -3M12 15l3 3M12 9l-3 -3M12 15l-3 3">
+      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" to="0"/>
+    </path>
+  </g>
+</svg></span><span class="t">Integração entre sistemas: Maxdata, Quantum, Linx, Conta Azul, Nibo, Smallsoft, DigiSat e TOTVS.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Gestão de SPEDs"><span class="emo" aria-hidden="true"><svg id="service-cloud-alt-download-filled-loop" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <mask id="SVGVJz9mbsS">
+      <path fill="#fff" fill-opacity="0" stroke="#fff" stroke-dasharray="60" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 19h11c2.21 0 4 -1.79 4 -4c0 -2.21 -1.79 -4 -4 -4h-1v-1c0 -2.76 -2.24 -5 -5 -5c-2.42 0 -4.44 1.72 -4.9 4h-0.1c-2.76 0 -5 2.24 -5 5c0 2.76 2.24 5 5 5Z">
+        <animate attributeName="d" dur="12s" keyTimes="0;0.25;0.5;0.75;1" repeatCount="indefinite" values="M7 19h11c2.21 0 4 -1.79 4 -4c0 -2.21 -1.79 -4 -4 -4h-1v-1c0 -2.76 -2.24 -5 -5 -5c-2.42 0 -4.44 1.72 -4.9 4h-0.1c-2.76 0 -5 2.24 -5 5c0 2.76 2.24 5 5 5Z;M6 19h12c2.21 0 4 -1.79 4 -4c0 -2.21 -1.79 -4 -4 -4h0v-1c0 -2.76 -2.24 -5 -5 -5c-2.42 0 -4.44 1.72 -4.9 4h-2.1c-2.76 0 -5 2.24 -5 5c0 2.76 2.24 5 5 5Z;M6 19h11c2.21 0 4 -1.79 4 -4c0 -2.21 -1.79 -4 -4 -4h0v-1c0 -2.76 -2.24 -5 -5 -5c-2.42 0 -4.44 1.72 -4.9 4h-1.1c-2.76 0 -5 2.24 -5 5c0 2.76 2.24 5 5 5Z;M7 19h10c2.21 0 4 -1.79 4 -4c0 -2.21 -1.79 -4 -4 -4h0v-1c0 -2.76 -2.24 -5 -5 -5c-2.42 0 -4.44 1.72 -4.9 4h-0.1c-2.76 0 -5 2.24 -5 5c0 2.76 2.24 5 5 5Z;M7 19h11c2.21 0 4 -1.79 4 -4c0 -2.21 -1.79 -4 -4 -4h-1v-1c0 -2.76 -2.24 -5 -5 -5c-2.42 0 -4.44 1.72 -4.9 4h-0.1c-2.76 0 -5 2.24 -5 5c0 2.76 2.24 5 5 5Z"/>
+        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.6s" values="60;0"/>
+        <animate fill="freeze" attributeName="fill-opacity" begin="0.6s" dur="0.4s" to="1"/>
+      </path>
+      <path d="M10 9h4v0h3l-5 0l-5 0h3Z">
+        <animate fill="freeze" attributeName="d" begin="1.1s" dur="0.4s" keyTimes="0;0.4;1" values="M10 9h4v0h3l-5 0l-5 0h3Z;M10 9h4v0h3l-5 5l-5 -5h3Z;M10 9h4v4h3l-5 5l-5 -5h3Z"/>
+        <animate attributeName="d" begin="1.5s" dur="1.5s" keyTimes="0;0.25;0.75;1" repeatCount="indefinite" values="M10 9h4v4h3l-5 5l-5 -5h3Z;M10 9h4v5h3l-5 5l-5 -5h3Z;M10 9h4v3h3l-5 5l-5 -5h3Z;M10 9h4v4h3l-5 5l-5 -5h3Z"/>
+      </path>
+    </mask>
+  </defs>
+  <path fill="currentColor" d="M0 0h24v24H0z" mask="url(#SVGVJz9mbsS)"/>
+</svg></span><span class="t">Gestão de SPEDs: ICMS/IPI, EFD Contribuições, ECD, ECF e eSocial.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Auditoria e fechamentos"><span class="emo" aria-hidden="true"><svg id="service-search-twotone" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path fill="currentColor" fill-opacity="0" stroke-dasharray="40" d="M10.76 13.24c-2.34 -2.34 -2.34 -6.14 0 -8.49c2.34 -2.34 6.14 -2.34 8.49 0c2.34 2.34 2.34 6.14 0 8.49c-2.34 2.34 -6.14 2.34 -8.49 0Z">
+      <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="40;0"/>
+      <animate fill="freeze" attributeName="fill-opacity" begin="0.7s" dur="0.15s" to=".3"/>
+    </path>
+    <path fill="none" stroke-dasharray="14" stroke-dashoffset="14" d="M10.5 13.5l-7.5 7.5">
+      <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.5s" dur="0.2s" to="0"/>
+    </path>
+  </g>
+</svg></span><span class="t">Auditoria interna/externa, fechamentos completos e apuração de IRPJ e CSLL.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Diagnósticos operacionais"><span class="emo" aria-hidden="true"><svg id="service-check-list-3" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-dasharray="24">
+      <path d="M11.5 5c0 -0.83 0.67 -1.5 1.5 -1.5h6c0.83 0 1.5 0.67 1.5 1.5c0 0.83 -0.67 1.5 -1.5 1.5h-6c-0.83 0 -1.5 -0.67 -1.5 -1.5Z">
+        <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="24;0"/>
+      </path>
+      <path stroke-dashoffset="24" d="M11.5 12c0 -0.83 0.67 -1.5 1.5 -1.5h6c0.83 0 1.5 0.67 1.5 1.5c0 0.83 -0.67 1.5 -1.5 1.5h-6c-0.83 0 -1.5 -0.67 -1.5 -1.5Z">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.4s" dur="0.3s" to="0"/>
+      </path>
+      <path stroke-dashoffset="24" d="M11.5 19c0 -0.83 0.67 -1.5 1.5 -1.5h6c0.83 0 1.5 0.67 1.5 1.5c0 0.83 -0.67 1.5 -1.5 1.5h-6c-0.83 0 -1.5 -0.67 -1.5 -1.5Z">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.8s" dur="0.3s" to="0"/>
+      </path>
+    </g>
+    <g stroke-dasharray="12" stroke-dashoffset="12" stroke-width="2">
+      <path d="M3 5l2 2l4 -4">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.2s" dur="0.2s" to="0"/>
+      </path>
+      <path d="M3 12l2 2l4 -4">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" to="0"/>
+      </path>
+      <path d="M3 19l2 2l4 -4">
+        <animate fill="freeze" attributeName="stroke-dashoffset" begin="1s" dur="0.2s" to="0"/>
+      </path>
+    </g>
+  </g>
+</svg></span><span class="t">Diagnósticos operacionais com relatório técnico e plano de ação.</span><span class="add"></span></button>
+      <button class="spec" aria-pressed="false" data-n="Automação de rotinas"><span class="emo" aria-hidden="true"><svg id="service-blocks-wave" aria-hidden="true" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <rect width="7.33" height="7.33" x="1" y="1" fill="currentColor">
+    <animate id="SVGzjrPLenI" attributeName="x" begin="0;SVGXAURnSRI.end+0.2s" dur="0.6s" values="1;4;1"/>
+    <animate attributeName="y" begin="0;SVGXAURnSRI.end+0.2s" dur="0.6s" values="1;4;1"/>
+    <animate attributeName="width" begin="0;SVGXAURnSRI.end+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="0;SVGXAURnSRI.end+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="8.33" y="1" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="8.33;11.33;8.33"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="1;4;1"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="1" y="8.33" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="1;4;1"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="8.33;11.33;8.33"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.1s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="15.66" y="1" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="15.66;18.66;15.66"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="1;4;1"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="8.33" y="8.33" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="8.33;11.33;8.33"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="8.33;11.33;8.33"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="1" y="15.66" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="1;4;1"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="15.66;18.66;15.66"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.2s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="15.66" y="8.33" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="15.66;18.66;15.66"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="8.33;11.33;8.33"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="8.33" y="15.66" fill="currentColor">
+    <animate attributeName="x" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="8.33;11.33;8.33"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="15.66;18.66;15.66"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.3s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+  <rect width="7.33" height="7.33" x="15.66" y="15.66" fill="currentColor">
+    <animate id="SVGXAURnSRI" attributeName="x" begin="SVGzjrPLenI.begin+0.4s" dur="0.6s" values="15.66;18.66;15.66"/>
+    <animate attributeName="y" begin="SVGzjrPLenI.begin+0.4s" dur="0.6s" values="15.66;18.66;15.66"/>
+    <animate attributeName="width" begin="SVGzjrPLenI.begin+0.4s" dur="0.6s" values="7.33;1.33;7.33"/>
+    <animate attributeName="height" begin="SVGzjrPLenI.begin+0.4s" dur="0.6s" values="7.33;1.33;7.33"/>
+  </rect>
+</svg></span><span class="t">Automação de rotinas e implementação de fluxos inteligentes.</span><span class="add"></span></button>
     </div>
     <div class="picker">
       <p>Transforme sua Gestão Fiscal</p>
@@ -583,51 +707,40 @@ function update(){
   document.body.classList.toggle('picking',sel.length>0);
 }
 const serviceCheck = $('#service-check').content;
-const cog = $('#service-cog');
-const cogArea = cog.closest('.emo');
-const cogCard = cog.closest('.spec');
-const reducedCogMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-function resetCog() {
-  cog.pauseAnimations();
-  cog.setCurrentTime(1.1);
-}
-function replayCog() {
-  cog.setCurrentTime(0);
-  cog.unpauseAnimations();
-}
-resetCog();
-cogArea.addEventListener('mouseenter', replayCog);
-cogArea.addEventListener('mouseleave', resetCog);
-cogCard.addEventListener('focus', () => {
-  if (cogCard.matches(':focus-visible') && !reducedCogMotion.matches) replayCog();
-});
-cogCard.addEventListener('blur', resetCog);
-reducedCogMotion.addEventListener('change', resetCog);
-
-function animateServiceIcon(card) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const glyph = card.querySelector('.service-glyph');
-  if (!glyph) return;
-  glyph.classList.remove('play');
-  void glyph.offsetWidth;
-  glyph.classList.add('play');
-}
-const serviceObserver = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      animateServiceIcon(entry.target);
-      serviceObserver.unobserve(entry.target);
-    }
-  }
-}, {threshold: 0.5});
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 specs.forEach(s=>{
-  if (serviceObserver) serviceObserver.observe(s);
-  s.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') animateServiceIcon(s);
+  const area = s.querySelector('.emo');
+  const icon = area.querySelector('svg');
+  let touchTimer;
+  function resetIcon() {
+    clearTimeout(touchTimer);
+    icon.pauseAnimations();
+    // Show the finished drawing while idle, before the next interaction.
+    icon.setCurrentTime(icon.id === 'service-blocks-wave' ? 0 : 1.6);
+  }
+  function replayIcon() {
+    clearTimeout(touchTimer);
+    icon.setCurrentTime(0);
+    icon.unpauseAnimations();
+  }
+  resetIcon();
+  area.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') replayIcon();
   });
-  s.addEventListener('focus', () => animateServiceIcon(s));
-  s.addEventListener('click', () => animateServiceIcon(s));
+  area.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') resetIcon();
+  });
+  area.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch') {
+      replayIcon();
+      touchTimer = setTimeout(resetIcon, 2400);
+    }
+  });
+  s.addEventListener('focus', () => {
+    if (s.matches(':focus-visible') && !reducedMotion.matches) replayIcon();
+  });
+  s.addEventListener('blur', resetIcon);
+  reducedMotion.addEventListener('change', resetIcon);
   s.querySelector('.add').append(serviceCheck.cloneNode(true));
   s.onclick=()=>{s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true');update()};
   s.onpointermove=e=>{const r=s.getBoundingClientRect();s.style.setProperty('--x',e.clientX-r.left+'px');s.style.setProperty('--y',e.clientY-r.top+'px')};
