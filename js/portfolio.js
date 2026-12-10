@@ -131,3 +131,52 @@ $$('.copy').forEach(b=>b.onclick=async()=>{
 });
 
 $('#year').textContent=new Date().getFullYear();
+
+const serviceDetails = $('.service-details');
+if (serviceDetails) {
+  const topics = [...serviceDetails.querySelectorAll('article')];
+  const tabList = document.createElement('div');
+  tabList.className = 'service-tabs';
+  tabList.setAttribute('role', 'tablist');
+  tabList.setAttribute('aria-label', 'Detalhes dos serviços');
+
+  function selectTopic(index) {
+    topics.forEach((topic, i) => {
+      const tab = tabList.children[i];
+      tab.setAttribute('aria-selected', i === index);
+      tab.tabIndex = i === index ? 0 : -1;
+      topic.hidden = i !== index;
+    });
+  }
+
+  topics.forEach((topic, index) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.textContent = topic.querySelector('h2').textContent;
+    tab.id = 'service-tab-' + index;
+    topic.id = 'service-topic-' + index;
+    topic.tabIndex = 0;
+    topic.setAttribute('role', 'tabpanel');
+    topic.setAttribute('aria-labelledby', tab.id);
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', topic.id);
+    tab.addEventListener('click', () => selectTopic(index));
+    tab.addEventListener('keydown', event => {
+      const count = topics.length;
+      const positions = {
+        ArrowLeft: (index + count - 1) % count,
+        ArrowRight: (index + 1) % count,
+        Home: 0,
+        End: count - 1
+      };
+      const next = positions[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      selectTopic(next);
+      tabList.children[next].focus();
+    });
+    tabList.append(tab);
+  });
+  selectTopic(0);
+  serviceDetails.prepend(tabList);
+}

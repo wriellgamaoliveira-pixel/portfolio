@@ -215,18 +215,41 @@ main > section:first-child:not(.hero) { padding-top:clamp(118px,11vw,158px); }
 @media(max-width:800px) { .product-layout { grid-template-columns:1fr; } }
 .menu.open { max-height:calc(100dvh - 72px); overflow-y:auto; }
 
-.service-details { margin-top:clamp(36px,5vw,72px); }
-.service-details article {
-  display:grid;
-  grid-template-columns:1fr 2fr;
-  gap:clamp(24px,4vw,60px);
-  padding:clamp(28px,4vw,52px) 0;
-  border-top:1px solid var(--line);
+.service-details {
+  margin-top:32px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  background:radial-gradient(ellipse at top right,rgba(92,64,230,.15),transparent 56%),var(--bg2);
 }
-.service-details h2 { font-size:clamp(1.4rem,2.4vw,2rem); }
-.service-details p { max-width:72ch; color:var(--muted); line-height:1.7; }
+.service-tabs { display:grid; grid-template-columns:repeat(4,1fr); background:var(--card); }
+.service-tabs button {
+  padding:18px 10px;
+  color:var(--muted);
+  background:transparent;
+  border:0;
+  border-bottom:2px solid var(--line);
+  font:600 .98rem Inter,sans-serif;
+  cursor:pointer;
+}
+.service-tabs button:hover { color:var(--ink); }
+.service-tabs button[aria-selected=true] {
+  background:linear-gradient(110deg,rgba(34,211,238,.12),rgba(110,73,249,.14));
+  color:var(--cyan);
+  border-color:var(--cyan);
+}
+.service-details :focus-visible { outline:2px solid var(--cyan); outline-offset:-4px; }
+.service-details article { max-width:890px; margin:auto; padding:clamp(24px,4vw,48px); }
+.service-details h2 { font-size:clamp(1.6rem,3vw,2.3rem); margin-bottom:20px; }
+.service-details p { color:var(--muted); line-height:1.75; font-size:1.05rem; }
 .service-details strong { color:var(--ink); }
 .service-details p + * { margin-top:1rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .service-details article[role=tabpanel] { animation:show-topic .32s ease-out; }
+  @keyframes show-topic { from { opacity:0; transform:translateY(8px); } }
+}
 @media (max-width:760px) {
-  .service-details article { grid-template-columns:1fr; gap:16px; }
+  .service-tabs { grid-template-columns:repeat(2,1fr); }
+  .service-tabs button { font-size:.88rem; padding:14px 6px; }
+  .service-details p { font-size:1rem; }
 }
