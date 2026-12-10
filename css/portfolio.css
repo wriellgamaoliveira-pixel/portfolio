@@ -253,3 +253,16 @@ main > section:first-child:not(.hero) { padding-top:clamp(118px,11vw,158px); }
   .service-tabs button { font-size:.88rem; padding:14px 6px; }
   .service-details p { font-size:1rem; }
 }
+
+.topic-playback {
+  display:block;
+  margin:10px 14px 0 auto;
+  padding:10px 14px;
+  background:transparent;
+  color:var(--cyan);
+  border:0;
+  font:600 .88rem Inter,sans-serif;
+  cursor:pointer;
+}
+.topic-playback:hover { text-decoration:underline; }
+.service-details .topic-playback ~ article { padding-top:12px; }

@@ -140,13 +140,38 @@ if (serviceDetails) {
   tabList.setAttribute('role', 'tablist');
   tabList.setAttribute('aria-label', 'Detalhes dos serviços');
 
+  const playback = document.createElement('button');
+  playback.type = 'button';
+  playback.className = 'topic-playback';
+  playback.textContent = 'Pausar apresentação';
+  let currentTopic = 0;
+  let paused = false;
+  let advanceTimer;
+
+  function scheduleAdvance() {
+    clearTimeout(advanceTimer);
+    if (paused || document.hidden || topics[currentTopic].contains(document.activeElement)) return;
+    advanceTimer = setTimeout(() => selectTopic((currentTopic + 1) % topics.length), 12000);
+  }
+
+  playback.addEventListener('click', () => {
+    paused = !paused;
+    playback.textContent = paused ? 'Retomar apresentação' : 'Pausar apresentação';
+    scheduleAdvance();
+  });
+  document.addEventListener('visibilitychange', scheduleAdvance);
+  serviceDetails.addEventListener('focusin', scheduleAdvance);
+  serviceDetails.addEventListener('focusout', () => queueMicrotask(scheduleAdvance));
+
   function selectTopic(index) {
+    currentTopic = index;
     topics.forEach((topic, i) => {
       const tab = tabList.children[i];
       tab.setAttribute('aria-selected', i === index);
       tab.tabIndex = i === index ? 0 : -1;
       topic.hidden = i !== index;
     });
+    scheduleAdvance();
   }
 
   topics.forEach((topic, index) => {
@@ -178,5 +203,5 @@ if (serviceDetails) {
     tabList.append(tab);
   });
   selectTopic(0);
-  serviceDetails.prepend(tabList);
+  serviceDetails.prepend(tabList, playback);
 }
