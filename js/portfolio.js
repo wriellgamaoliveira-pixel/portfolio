@@ -146,24 +146,37 @@ if (serviceDetails) {
   playback.textContent = 'Pausar apresentação';
   let currentTopic = 0;
   let paused = false;
-  let advanceTimer;
+  const progress = document.createElement('div');
+  progress.className = 'topic-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  const fill = document.createElement('div');
+  progress.append(fill);
+  const countdown = fill.animate(
+    [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+    { duration: 8000, fill: 'both' }
+  );
+  countdown.onfinish = () => selectTopic((currentTopic + 1) % topics.length);
 
-  function scheduleAdvance() {
-    clearTimeout(advanceTimer);
-    if (paused || document.hidden || topics[currentTopic].contains(document.activeElement)) return;
-    advanceTimer = setTimeout(() => selectTopic((currentTopic + 1) % topics.length), 12000);
+  function syncPlayback() {
+    playback.textContent = paused ? 'Retomar apresentação' : 'Pausar apresentação';
+    if (paused || document.hidden || topics[currentTopic].contains(document.activeElement)) {
+      countdown.pause();
+    } else {
+      countdown.play();
+    }
   }
 
   playback.addEventListener('click', () => {
     paused = !paused;
-    playback.textContent = paused ? 'Retomar apresentação' : 'Pausar apresentação';
-    scheduleAdvance();
+    syncPlayback();
   });
-  document.addEventListener('visibilitychange', scheduleAdvance);
-  serviceDetails.addEventListener('focusin', scheduleAdvance);
-  serviceDetails.addEventListener('focusout', () => queueMicrotask(scheduleAdvance));
+  document.addEventListener('visibilitychange', syncPlayback);
+  serviceDetails.addEventListener('focusin', syncPlayback);
+  serviceDetails.addEventListener('focusout', () => queueMicrotask(syncPlayback));
 
-  function selectTopic(index) {
+  function selectTopic(index, manual = false) {
+    if (manual) paused = true;
+    if (index !== currentTopic) countdown.currentTime = 0;
     currentTopic = index;
     topics.forEach((topic, i) => {
       const tab = tabList.children[i];
@@ -171,7 +184,7 @@ if (serviceDetails) {
       tab.tabIndex = i === index ? 0 : -1;
       topic.hidden = i !== index;
     });
-    scheduleAdvance();
+    syncPlayback();
   }
 
   topics.forEach((topic, index) => {
@@ -185,7 +198,7 @@ if (serviceDetails) {
     topic.setAttribute('aria-labelledby', tab.id);
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', topic.id);
-    tab.addEventListener('click', () => selectTopic(index));
+    tab.addEventListener('click', () => selectTopic(index, true));
     tab.addEventListener('keydown', event => {
       const count = topics.length;
       const positions = {
@@ -197,11 +210,11 @@ if (serviceDetails) {
       const next = positions[event.key];
       if (typeof next !== 'number') return;
       event.preventDefault();
-      selectTopic(next);
+      selectTopic(next, true);
       tabList.children[next].focus();
     });
     tabList.append(tab);
   });
   selectTopic(0);
-  serviceDetails.prepend(tabList, playback);
+  serviceDetails.prepend(tabList, progress, playback);
 }
